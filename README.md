@@ -1,6 +1,6 @@
 # OW2
 
-Project - Local Controller and Web Monitor for Kerui W2 Alarm Panel
+Local controller and web monitor for Kerui W2 alarm panel
 
 ## Overview
 
