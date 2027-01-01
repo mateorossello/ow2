@@ -1,0 +1,200 @@
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --surface: #334155;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --green: #16a34a;
+  --amber: #d97706;
+  --red: #dc2626;
+  --blue: #2563eb;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0 auto;
+  background: var(--bg);
+  color: var(--text);
+  padding: 16px;
+  max-width: 480px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.badge {
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.badge.ok {
+  background: #14532d;
+  color: #86efac;
+}
+
+.badge.error {
+  background: #7f1d1d;
+  color: #fca5a5;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.status-box {
+  text-align: center;
+  padding: 24px 16px;
+  border: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.status-box.armed {
+  border-color: var(--red);
+}
+
+.status-box.stay {
+  border-color: var(--amber);
+}
+
+.status-box.disarmed {
+  border-color: var(--green);
+}
+
+.mode-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin: 6px 0;
+}
+
+.sub {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.alert-banner {
+  display: none;
+  background: #991b1b;
+  border: 2px solid #f87171;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 14px;
+  animation: pulse 1s infinite;
+}
+
+.alert-banner.active {
+  display: block;
+}
+
+.alert-title {
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.alert-text {
+  margin-top: 6px;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 14px 8px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: transform 0.08s;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-arm {
+  background: var(--red);
+}
+
+.btn-stay {
+  background: var(--amber);
+}
+
+.btn-disarm {
+  background: var(--green);
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 10px;
+  background: var(--surface);
+}
+
+.tabs button.active {
+  background: var(--blue);
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.list li {
+  padding: 10px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+.list li:not(:last-child) {
+  border-bottom: 1px solid var(--surface);
+}
+
+.hidden {
+  display: none !important;
+}

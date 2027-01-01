@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="manifest" href="/manifest.json" />
+    <title>Alarma OW2</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>Alarma OW2</h1>
+      <span id="panelBadge" class="badge">Conectando</span>
+    </header>
+
+    <div id="alertBanner" class="alert-banner">
+      <div class="alert-title">ALARMA DISPARADA</div>
+      <div id="alertText" class="alert-text"></div>
+    </div>
+
+    <div id="statusCard" class="card status-box">
+      <div class="sub">ESTADO ACTUAL</div>
+      <div id="modeLabel" class="mode-title">Conectando</div>
+      <div id="lastUpdate" class="sub">Cargando</div>
+
+      <div class="controls">
+        <button class="btn-arm" data-mode="armed">Activar</button>
+        <button class="btn-stay" data-mode="stay">Estancia</button>
+        <button class="btn-disarm" data-mode="disarmed">Desactivar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tabs">
+        <button id="tabLive" class="active" data-tab="live">En vivo</button>
+        <button id="tabPanel" data-tab="panel">Historial</button>
+      </div>
+
+      <ul id="liveList" class="list"></ul>
+      <ul id="panelList" class="list hidden"></ul>
+    </div>
+  </body>
+</html>
